@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.get && !desc.set && desc.configurable) {
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: desc.enumerable,
+              get: desc.get,
+              set: function () {},
+            });
+          }
+        } catch (_) {}
+        window.addEventListener(
+          'error',
+          function (ev) {
+            var file = (ev && ev.filename) || '';
+            var msg = (ev && ev.message) || '';
+            if (
+              (file.indexOf('chrome-extension://') === 0 && /Cannot set property fetch/i.test(msg)) ||
+              (file.indexOf('@vite/client') !== -1 && /WebSocket closed without opened/i.test(msg))
+            ) {
+              ev.preventDefault();
+              ev.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (ev) {
+            var r = ev && ev.reason;
+            var msg = (r && r.message) || String(r || '');
+            var stack = (r && r.stack) || '';
+            if (/WebSocket closed without opened/i.test(msg) && stack.indexOf('@vite/client') !== -1) {
+              ev.preventDefault();
+              ev.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0e13" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KhmerDub" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>KhmerDub Studio — Translate Chinese Stories to Khmer</title>
+    <meta name="description" content="Fast Chinese-to-Khmer AI dubbing studio with parallel MP3/SRT translation, speaker detection, multi-voice Khmer TTS, and multi-track timeline." />
+    <meta property="og:title" content="KhmerDub Studio — Translate Chinese Stories to Khmer" />
+    <meta property="og:description" content="Fast Chinese-to-Khmer AI dubbing studio with parallel MP3/SRT translation, speaker detection, multi-voice Khmer TTS, and multi-track timeline." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#0c0e13] text-zinc-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

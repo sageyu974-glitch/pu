@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="appBg" x1="24" y1="16" x2="488" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132238" />
+      <stop offset="55%" stop-color="#0b1322" />
+      <stop offset="100%" stop-color="#070b14" />
+    </linearGradient>
+    <linearGradient id="rimGlow" x1="40" y1="24" x2="472" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="120" y1="120" x2="392" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <radialGradient id="topGloss" cx="256" cy="96" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <!-- Squircle app tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#appBg)" />
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#topGloss)" />
+  <rect x="24" y="24" width="464" height="464" rx="104" stroke="url(#rimGlow)" stroke-width="14" />
+
+  <!-- Center glowing studio dial -->
+  <circle cx="256" cy="256" r="154" fill="#091526" stroke="url(#rimGlow)" stroke-width="10" />
+
+  <!-- Crisp studio dubbing waveform bars -->
+  <rect x="150" y="216" width="24" height="80" rx="12" fill="#22d3ee" />
+  <rect x="192" y="172" width="24" height="168" rx="12" fill="#67e8f9" />
+  <rect x="234" y="140" width="24" height="232" rx="12" fill="#ecfeff" />
+  <rect x="276" y="178" width="24" height="156" rx="12" fill="#2dd4bf" />
+
+  <!-- Play badge pill on right -->
+  <circle cx="348" cy="256" r="46" fill="url(#badgeGrad)" stroke="#ecfeff" stroke-width="6" />
+  <path d="M336 234L370 256L336 278V234Z" fill="#06121f" />
+</svg>

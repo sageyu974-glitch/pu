@@ -1,0 +1,6 @@
+{
+  "name": "KhmerDub Studio",
+  "description": "Fast Chinese-to-Khmer AI dubbing studio with parallel MP3/SRT translation, speaker detection, multi-voice Khmer TTS, and multi-track timeline.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
